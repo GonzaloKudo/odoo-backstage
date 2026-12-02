@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<?xml version="1.0" encoding="utf-8"?>          <!--Le decimos que es un xml y con tildes, eso se lo dice utf-8-->
+<odoo>                                          <!--Todo lo que va dentro de Odoo son registros que Odoo guarda en su base de datos -->
     <!-- 1. Catálogo de tarjetas (kanban) -->
     <record id="view_backstage_equipo_kanban" model="ir.ui.view">
-        <field name="name">backstage.equipo.kanban</field>
+        <field name="name">backstage.equipo.kanban</field>      <!--Es vista de tarjetas, una por equipo-->
         <field name="model">backstage.equipo</field>
         <field name="arch" type="xml">
             <kanban>
@@ -29,7 +29,7 @@
 
     <!-- 2. Lista con colores -->
     <record id="view_backstage_equipo_list" model="ir.ui.view">
-        <field name="name">backstage.equipo.list</field>
+        <field name="name">backstage.equipo.list</field>        <!--.list es vista de tabla donde cada field es una columna-->
         <field name="model">backstage.equipo</field>
         <field name="arch" type="xml">
             <list>
@@ -37,9 +37,9 @@
                 <field name="categoria"/>
                 <field name="precio_dia"/>
                 <field name="estado" widget="badge"
-                       decoration-success="estado == 'disponible'"
+                       decoration-success="estado == 'disponible'"          
                        decoration-warning="estado == 'alquilado'"
-                       decoration-danger="estado == 'reparacion'"/>
+                       decoration-danger="estado == 'reparacion'"/>      <!-- formato: decoration-XXX="condicion": Esto significa si se cumple la condición, pintalo de este color-->
             </list>
         </field>
     </record>
@@ -55,7 +55,7 @@
                            options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
-                    <widget name="web_ribbon" title="En el taller" bg_color="text-bg-danger" invisible="estado != 'reparacion'"/>
+                    <widget name="web_ribbon" title="En el taller" bg_color="text-bg-danger" invisible="estado != 'reparacion'"/>      <!--web_ribbon es una cinta en diagonal que se coloca en la esquina superior derecha y si no esta en reparacion que se ponga invisible.-->
                     <field name="imagen" widget="image" class="oe_avatar"/>
                     <div class="oe_title">
                         <h1><field name="name" placeholder="Nombre del equipo"/></h1>
@@ -69,17 +69,31 @@
                             <field name="fecha_compra"/>
                         </group>
                     </group>
-                    <field name="notas" placeholder="Notas sobre el equipo..."/>
+                    <notebook>
+                        <page string="Alquileres">
+                            <field name="alquiler_ids">
+                                <list>
+                                    <field name="cliente_id"/>
+                                    <field name="fecha_inicio"/>
+                                    <field name="fecha_fin"/>
+                                    <field name="estado" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notas">
+                            <field name="notas" placeholder="Notas sobre el equipo..."/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
     </record>
 
     <!-- Acción: ahora se abre primero el catálogo -->
-    <record id="action_backstage_equipo" model="ir.actions.act_window">
+    <record id="action_backstage_equipo" model="ir.actions.act_window">     <!--act_window: Es una acción de ventana, es decir abre una plantilla con registros, esta es la opcion que se abre al pulsar el menu-->
         <field name="name">Equipos</field>
         <field name="res_model">backstage.equipo</field>
-        <field name="view_mode">kanban,list,form</field>
+        <field name="view_mode">kanban,list,form</field>        <!-- qué vistas tiene y en qué orden: kanban se abre por defecto-->
     </record>
 
     <menuitem id="menu_backstage_root" name="BackStage Rent" web_icon="backstage_rent,static/description/icon.png"/>
