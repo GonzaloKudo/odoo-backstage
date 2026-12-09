@@ -53,3 +53,55 @@ ubicacion: /home/alumno/Documentos/GonzaloMuñoz
 | Issue | Problema | Causa | Solución |
 |---|---|---|---|
 | *[#1](enlace a la issue)* | | | |
+
+## Apartado 1 · Mi módulo `backstage_rent`
+
+> Pega esto debajo del Apartado 0 en tu `README.md`. Sustituye lo que está en *cursiva* y borra las líneas que empiezan por `>`. Escribe con tus palabras.
+
+### 1. Modelos y campos
+
+#### `backstage.equipo`
+
+| Campo | Tipo | Para qué sirve |
+|---|---|---|
+| `name` | `Char` | *Asigna un nombre al equipo* |
+| `categoria` | `selection` | *Selecciona el tipo del objeto ya sea sonido, luz, camara, etc* |
+| `precio_dia` | `Float` | *Indica el precio del producto por día* |
+| `estado` | `selection` | *Indica si el objeto esta alquilado, disponible o en el taller* |
+| `imagen` | `Image` | *Le asigna una imagen al producto* |
+| `alquiler_ids` | `One2many` | *Aqui estan los id de los alquileres para un solo equipo* |
+| `fecha_compra` | `Date` |*Indica la fecha de la compra* |
+| `notas` | `Text` | *Asigna un apartado donde puedes poner una breve nota, como una descripción del producto* |
+| `active` | `Boolean` | *Indica si el producto esta visible o no* |
+| *(los demás campos que tengas)* | | |
+
+#### `backstage.alquiler`
+
+| Campo | Tipo | Para qué sirve |
+|---|---|---|
+| `equipo_id` | `Many2one` | *para cada equipo puede haber muchos alquileres, aqui va el id del equipo* |
+| `cliente_id` | `Many2one` | *para cada cliente puede haber muchos alquileres, aqui va el id del cliente* |
+| `fecha_inicio` y `fecha_fin` | `Date` | *La fecha de inicio y fin del alquiler* |
+| `estado` | `Selection` | *El estado del alquiler, si esta devuelto, en curso o en presupuesto* |
+| `dias` y `total` | `Integer` | `Float` | *Indica el numero de dias del alquiler y el precio total de este|
+
+### 2. Cómo se calcula el total
+
+*Dos o tres frases: qué hace `_compute_total`, para qué sirve `@api.depends` y cuándo se vuelve a calcular.*
+
+```python
+# pega aquí tu método _compute_total
+```
+
+### 3. Consultas con `odoo shell`
+
+```python
+# tus tres consultas, cada una con su resultado debajo como comentario
+```
+
+### 4. Capturas
+
+![Catálogo de equipos](docs/catalogo.png)
+
+![Formulario de un alquiler con su total](docs/alquiler.png)
+
