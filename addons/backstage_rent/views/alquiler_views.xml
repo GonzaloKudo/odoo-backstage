@@ -5,11 +5,13 @@
         <field name="name">backstage.alquiler.list</field>
         <field name="model">backstage.alquiler</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-danger="estado == 'en_curso' and fecha_fin and fecha_fin &lt; current_date">
                 <field name="equipo_id"/>
                 <field name="cliente_id"/>
                 <field name="fecha_inicio"/>
                 <field name="fecha_fin"/>
+                <field name="dias"/>
+                <field name="total" sum="Total"/>
                 <field name="estado" widget="badge"
                        decoration-info="estado == 'presupuesto'"
                        decoration-warning="estado == 'en_curso'"
@@ -39,24 +41,15 @@
                             <field name="fecha_fin"/>
                         </group>
                     </group>
+                    <group string="Importe">
+                        <group>
+                            <field name="precio_dia"/>
+                            <field name="dias"/>
+                            <field name="total" class="fw-bold fs-4"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
-        </field>
-    </record>
-    <record id="view_backstage_alquiler_kanban" model="ir.ui.view">
-        <field name="name">backstage.alquiler.kanban</field>
-        <field name="model">backstage.alquiler</field>
-        <field name="arch" type="xml">
-            <kanban default_group_by="estado">
-                <templates>
-                    <t t-name="card">
-                        <field name="equipo_id" class="fw-bold fs-5"/>
-                        <field name="cliente_id"/>
-                        <div><field name="fecha_inicio"/> → <field name="fecha_fin"/></div>
-                        <div class="fw-bold"><field name="total"/> €</div>
-                    </t>
-                </templates>
-            </kanban>
         </field>
     </record>
 
@@ -64,10 +57,10 @@
     <record id="action_backstage_alquiler" model="ir.actions.act_window">
         <field name="name">Alquileres</field>
         <field name="res_model">backstage.alquiler</field>
-        <field name="view_mode">kanban,list,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_backstage_alquileres" name="Alquileres"      
+    <menuitem id="menu_backstage_alquileres" name="Alquileres"
               parent="menu_backstage_root"
-              action="action_backstage_alquiler"/>  <!--Aqui le decimos que cree un submenu llamado alquileres en la barra superior al lado de equipos-->
+              action="action_backstage_alquiler"/>
 </odoo>

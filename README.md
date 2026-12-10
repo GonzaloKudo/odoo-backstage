@@ -105,3 +105,15 @@ ubicacion: /home/alumno/Documentos/GonzaloMuñoz
 
 ![Formulario de un alquiler con su total](docs/alquiler.png)
 
+### 5. Consultas
+
+Equipos de iluminacion o de sonido: equipos.search([('categoria', 'in', ['luz', 'sonido'])]).mapped('name')
+['Panel LED Aputure', 'Kit micros Rode']
+
+Clientes que han alquilado alguna camara: alquileres.search([('equipo_id.categoria', '=', 'camara')]).mapped('cliente_id.name')
+['Bodas Luz de Sur', 'streamer@pixelqueen']
+
+Alquileres retrasados: alquileres.search([('estado', '=', 'en_curso'), ('fecha_fin', '<', odoo.fields.Date.today())]).mapped('equipo_id.name')
+['Canon R6']
+
+

@@ -76,6 +76,7 @@
                                     <field name="cliente_id"/>
                                     <field name="fecha_inicio"/>
                                     <field name="fecha_fin"/>
+                                    <field name="total" sum="Total"/>
                                     <field name="estado" widget="badge"/>
                                 </list>
                             </field>
