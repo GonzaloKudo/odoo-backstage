@@ -108,6 +108,7 @@ def _compute_total(self):
 
 ```python
 # tus tres consultas, cada una con su resultado debajo como comentario
+
 Equipos de iluminacion o de sonido: equipos.search([('categoria', 'in', ['luz', 'sonido'])]).mapped('name')
 # ['Panel LED Aputure', 'Kit micros Rode']
 
