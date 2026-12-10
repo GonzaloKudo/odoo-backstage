@@ -87,16 +87,33 @@ ubicacion: /home/alumno/Documentos/GonzaloMuñoz
 
 ### 2. Cómo se calcula el total
 
-*Dos o tres frases: qué hace `_compute_total`, para qué sirve `@api.depends` y cuándo se vuelve a calcular.*
+`_compute_total` calcula los días del alquiler restando la fecha de fin menos la de inicio y sumando 1 para contar también el primer día (si falta alguna fecha, pone 0 días). Después multiplica esos días por el precio por día del equipo y así saca el total.
+
+`@api.depends` le dice a Odoo de qué campos depende el cálculo: `fecha_inicio`, `fecha_fin` y `equipo_id.precio_dia`. Por eso el total se vuelve a calcular solo cada vez que cambia alguna de las fechas o el precio del equipo. Como `dias` y `total` tienen `store=True`, el resultado se guarda en la base de datos y se puede buscar, ordenar y sumar por él, como el total de la lista de alquileres.
 
 ```python
-# pega aquí tu método _compute_total
+@api.depends('fecha_inicio', 'fecha_fin', 'equipo_id.precio_dia')
+def _compute_total(self):
+    for alquiler in self:
+        if alquiler.fecha_inicio and alquiler.fecha_fin:
+            alquiler.dias = (alquiler.fecha_fin - alquiler.fecha_inicio).days + 1
+        else:
+            alquiler.dias = 0
+        alquiler.total = alquiler.dias * alquiler.equipo_id.precio_dia
 ```
 
 ### 3. Consultas con `odoo shell`
 
 ```python
 # tus tres consultas, cada una con su resultado debajo como comentario
+Equipos de iluminacion o de sonido: equipos.search([('categoria', 'in', ['luz', 'sonido'])]).mapped('name')
+# ['Panel LED Aputure', 'Kit micros Rode']
+
+Clientes que han alquilado alguna camara: alquileres.search([('equipo_id.categoria', '=', 'camara')]).mapped('cliente_id.name')
+# ['Bodas Luz de Sur', 'streamer@pixelqueen']
+
+Alquileres retrasados: alquileres.search([('estado', '=', 'en_curso'), ('fecha_fin', '<', odoo.fields.Date.today())]).mapped('equipo_id.name')
+# ['Canon R6']
 ```
 
 ### 4. Capturas
@@ -105,15 +122,7 @@ ubicacion: /home/alumno/Documentos/GonzaloMuñoz
 
 ![Formulario de un alquiler con su total](docs/alquiler.png)
 
-### 5. Consultas
 
-Equipos de iluminacion o de sonido: equipos.search([('categoria', 'in', ['luz', 'sonido'])]).mapped('name')
-['Panel LED Aputure', 'Kit micros Rode']
 
-Clientes que han alquilado alguna camara: alquileres.search([('equipo_id.categoria', '=', 'camara')]).mapped('cliente_id.name')
-['Bodas Luz de Sur', 'streamer@pixelqueen']
-
-Alquileres retrasados: alquileres.search([('estado', '=', 'en_curso'), ('fecha_fin', '<', odoo.fields.Date.today())]).mapped('equipo_id.name')
-['Canon R6']
 
 
