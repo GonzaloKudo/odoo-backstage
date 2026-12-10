@@ -92,6 +92,7 @@ _compute_total: calcula los días del alquiler restando la fecha de fin menos la
 
 @api.depends le dice a Odoo que campos depende el calculo como la fecha de inicio provocando que el calculo se vuelva a calcular solo cada vez que se cambia una fecha o el precio de un equipo
 
+
 ```python
 @api.depends('fecha_inicio', 'fecha_fin', 'equipo_id.precio_dia')
 def _compute_total(self):
