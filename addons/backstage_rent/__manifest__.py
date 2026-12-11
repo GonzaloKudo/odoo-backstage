@@ -10,6 +10,7 @@
         'security/ir.model.access.csv',
         'views/equipo_views.xml',
         'views/alquiler_views.xml',
+        'views/busqueda_views.xml',
     ],
     'application': True,
     'installable': True,

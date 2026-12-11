@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Buscador de equipos -->
+    <record id="view_backstage_equipo_search" model="ir.ui.view">
+        <field name="name">backstage.equipo.search</field>
+        <field name="model">backstage.equipo</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="categoria"/>
+                <filter name="disponibles" string="Disponibles"
+                        domain="[('estado', '=', 'disponible')]"/>
+                <filter name="taller" string="En el taller"
+                        domain="[('estado', '=', 'reparacion')]"/>
+                <filter name="archivados" string="archivados"
+                        domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="caros" string="Más de 50 €/día"
+                        domain="[('precio_dia', '&gt;', 50)]"/>
+                <group>
+                    <filter name="por_categoria" string="Categoría"
+                            context="{'group_by': 'categoria'}"/>
+                    <filter name="por_estado" string="Estado"
+                            context="{'group_by': 'estado'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Buscador de alquileres -->
+    <record id="view_backstage_alquiler_search" model="ir.ui.view">
+        <field name="name">backstage.alquiler.search</field>
+        <field name="model">backstage.alquiler</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="equipo_id"/>
+                <field name="cliente_id"/>
+                <filter name="en_curso" string="En curso"
+                        domain="[('estado', '=', 'en_curso')]"/>
+                <filter name="retraso" string="Con retraso"
+                        domain="[('estado', '=', 'en_curso'),
+                                 ('fecha_fin', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="por_cliente" string="Cliente"
+                            context="{'group_by': 'cliente_id'}"/>
+                    <filter name="por_equipo" string="Equipo"
+                            context="{'group_by': 'equipo_id'}"/>
+                    <filter name="por_mes" string="Mes"
+                            context="{'group_by': 'fecha_inicio:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

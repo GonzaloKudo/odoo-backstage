@@ -94,7 +94,8 @@
     <record id="action_backstage_equipo" model="ir.actions.act_window">     <!--act_window: Es una acción de ventana, es decir abre una plantilla con registros, esta es la opcion que se abre al pulsar el menu-->
         <field name="name">Equipos</field>
         <field name="res_model">backstage.equipo</field>
-        <field name="view_mode">kanban,list,form</field>        <!-- qué vistas tiene y en qué orden: kanban se abre por defecto-->
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_disponibles': 1}</field>        <!-- qué vistas tiene y en qué orden: kanban se abre por defecto-->
     </record>
 
     <menuitem id="menu_backstage_root" name="BackStage Rent" web_icon="backstage_rent,static/description/icon.png"/>
