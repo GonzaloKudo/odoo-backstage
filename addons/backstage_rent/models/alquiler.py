@@ -16,6 +16,8 @@ class Alquiler(models.Model):
         ('en_curso', 'En curso'),
         ('devuelto', 'Devuelto'),
     ], string='Estado', default='presupuesto')
+    tipo_cliente = fields.Selection(related ='cliente_id.tipo_cliente', store=True)
+    
 
     # ---- Clase 4: cálculos ----
     precio_dia = fields.Float(related='equipo_id.precio_dia', string='Precio por día')

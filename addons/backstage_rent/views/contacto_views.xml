@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Formulario de contactos: HEREDAMOS el de Odoo y le añadimos cosas -->
+    <record id="view_partner_form_backstage" model="ir.ui.view">
+        <field name="name">res.partner.form.backstage</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Forma corta: busca el campo vat (NIF) y pone el nuestro detrás -->
+            <field name="vat" position="after">
+                <field name="tipo_cliente"/>
+            </field>
+
+            <!-- Con xpath: busca la libreta de pestañas y añade una pestaña dentro -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Alquileres" name="backstage_alquileres">
+                    <field name="alquiler_ids">
+                        <list>
+                            <field name="equipo_id"/>
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                            <field name="total" sum="Total"/>
+                            <field name="estado" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- 2. Lista de contactos heredada: dos columnas más -->
+    <record id="view_partner_list_backstage" model="ir.ui.view">
+        <field name="name">res.partner.list.backstage</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="before">
+                <field name="tipo_cliente" optional="show"/>
+                <field name="num_alquileres" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 3. Menú Clientes dentro de BackStage Rent (usa las vistas de Odoo, ya heredadas) -->
+    <record id="action_backstage_clientes" model="ir.actions.act_window">
+        <field name="name">Clientes</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_backstage_clientes" name="Clientes"
+              parent="menu_backstage_root"
+              action="action_backstage_clientes"/>
+</odoo>

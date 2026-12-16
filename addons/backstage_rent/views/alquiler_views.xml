@@ -70,11 +70,25 @@
         </field>
     </record>
 
+    <!-- Calendario de alquileres: cópialo en alquiler_views.xml, antes de la acción -->
+    <record id="view_backstage_alquiler_calendar" model="ir.ui.view">
+        <field name="name">backstage.alquiler.calendar</field>
+        <field name="model">backstage.alquiler</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendario de alquileres"
+                      date_start="fecha_inicio" date_stop="fecha_fin"
+                      color="equipo_id" mode="month" quick_create="0">
+                <field name="cliente_id"/>
+                <field name="total"/>
+            </calendar>
+        </field>
+    </record>
+
     <!-- Acción y menú -->
     <record id="action_backstage_alquiler" model="ir.actions.act_window">
         <field name="name">Alquileres</field>
         <field name="res_model">backstage.alquiler</field>
-        <field name="view_mode">kanban,list,form</field>
+        <field name="view_mode">list,form,kanban,calendar</field>
     </record>
 
     <menuitem id="menu_backstage_alquileres" name="Alquileres"

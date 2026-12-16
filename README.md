@@ -125,6 +125,16 @@ Alquileres retrasados: alquileres.search([('estado', '=', 'en_curso'), ('fecha_f
 
 ![Formulario de un alquiler con su total](docs/alquiler.png)
 
+## Apartado 2 · Las vistas y el contrato
+
+### 1. Mis vistas
+
+#### `alquiler_views.xml`
+
+| Lista | Formulario | Tarjetas | Búsqueda | Calendario | Gráfico | Pivote |
+|---|---|---|---|---|---|---|
+|`backstage.alquiler.list`|`backstage.alquiler.form`|`backstage.alquiler.kanban`|---|---|---|---|
+
 
 
 
