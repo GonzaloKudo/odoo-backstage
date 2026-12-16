@@ -133,7 +133,7 @@ Alquileres retrasados: alquileres.search([('estado', '=', 'en_curso'), ('fecha_f
 
 | Lista | Formulario | Tarjetas | Búsqueda | Calendario | Gráfico | Pivote |
 |---|---|---|---|---|---|---|
-|`backstage.alquiler.list`|`backstage.alquiler.form`|`backstage.alquiler.kanban`|---|---|---|---|
+|`backstage.alquiler.list`|`backstage.alquiler.form`|`backstage.alquiler.kanban`|`backstage.alquiler.search`|---|---|---|
 
 
 
